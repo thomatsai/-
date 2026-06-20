@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>銦曜科技股份有限公司 | InYao Technology</title>
+    <style>
+        :root {
+            --primary-bg: #090d16;    /* 極深藍底色 */
+            --card-bg: #131a26;       /* 卡片深藍 */
+            --accent-blue: #38bdf8;   /* 科技亮藍 */
+            --accent-purple: #818cf8; /* 漸層紫 */
+            --text-main: #f8fafc;     /* 主文字 */
+            --text-muted: #94a3b8;    /* 次要文字 */
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Microsoft JhengHei', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 導覽列 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(9, 13, 22, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #1e293b;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        nav .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        nav .logo span {
+            color: var(--accent-blue);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* 頁面通用樣式 */
+        .page-section {
+            padding: 100px 8% 80px 8%;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid #131a26;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .section-title span {
+            color: var(--accent-blue);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        /* 網格佈局 */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.05);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--text-main);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* 1. 首頁特化樣式 */
+        #home {
+            background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(129, 138, 248, 0.05) 0%, transparent 50%);
+            text-align: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #home h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            background: linear-gradient(to right, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #home .tagline {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            margin: 20px 0 30px 0;
+            font-weight: 300;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+            color: #090d16;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover { opacity: 0.9; }
+
+        /* 聯絡表單 */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-method h3 { color: var(--accent-blue); }
+        .contact-method a { color: var(--text-main); text-decoration: none; }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--card-bg);
+            border: 1px solid #1e293b;
+            border-radius: 6px;
+            color: #fff;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #131a26;
+            background-color: #05070f;
+        }
+
+        @media (max-width: 900px) {
+            nav { flex-direction: column; padding: 15px; }
+            nav ul { margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+            nav ul li { margin: 5px 10px; }
+            .contact-container { grid-template-columns: 1fr; }
+            #home h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">銦曜科技<span>InYao</span></div>
+        <ul>
+            <li><a href="#home">首頁</a></li>
+            <li><a href="#about">關於銦曜</a></li>
+            <li><a href="#tech">技術優勢</a></li>
+            <li><a href="#products">核心產品</a></li>
+            <li><a href="#apps">應用市場</a></li>
+            <li><a href="#process">技術整合流程</a></li>
+            <li><a href="#news">新聞與觀點</a></li>
+            <li><a href="#contact">聯絡我們</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="page-section">
+        <h1>銦曜科技股份有限公司</h1>
+        <div class="tagline">以材料科學為核心，自主驅動半導體前沿製程</div>
+        <p style="max-width: 700px; color: var(--text-muted); margin-bottom: 40px;">成立於 2026 年，由頂尖材料科學博士團隊領軍，專注於第三代化合物半導體——磷化銦（InP）晶圓材料的技術整合、晶體品質優化與產業鏈技術支持。</p>
+        <a href="#about" class="btn">探索核心技術</a>
+    </section>
+
+    <section id="about" class="page-section">
+        <div class="section-title">關於<span>銦曜</span></div>
+        <div class="section-subtitle">由科學家組成的團隊，用嚴謹的物理與材料邏輯為產業把關。</div>
+        <div class="grid-2">
+            <div>
+                <p>銦曜 InYao 創立於 2026 年，核心團隊由多位專攻化合物半導體、晶體生長製程及薄膜外延技術的<strong>材料科學博士</strong>組成。</p>
+                <p style="color: var(--text-muted); margin-top: 15px;">我們深知半導體材料在邁向高速、高頻時代所面臨的製程瓶頸。銦曜定位為技術驅動型企業，不僅提供晶圓材料，更是能與客戶研發團隊深度對話的「技術專家型夥伴」，致力於解決下一代光電元件的底層材料難題與宏觀製程優化。</p>
+            </div>
+            <div class="card" style="background: linear-gradient(135deg, #1e1b4b 0%, #131a26 100%);">
+                <h3 style="color: var(--accent-blue);">博士團隊的核心價值</h3>
+                <ul style="color: var(--text-muted); padding-left: 20px; line-height: 1.8;">
+                    <li>精準理解下游晶圓代工（Foundry）製程與元件物理</li>
+                    <li>前沿材料源頭的專家級晶體結構缺陷檢驗（QA）</li>
+                    <li>針對特殊微觀結構外延片提供客製化技術解決方案</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="page-section">
+        <div class="section-title">技術<span>優勢</span></div>
+        <div class="section-subtitle">為什麼磷化銦 (InP) 是下一代高速光電與高頻通訊的必然選擇？</div>
+        <div class="grid-3">
+            <div class="card">
+                <h3>完美的黃金波段匹配</h3>
+                <p>InP 在光通訊的黃金波段（1,310 nm 至 1,550 nm）擁有無可替代的發光與接收效率，是光纖通訊晶片的核心基底。</p>
+            </div>
+            <div class="card">
+                <h3>超高電子飽和速度</h3>
+                <p>具備優異的電子遷移率，非常適合製作超高速、超高頻的電子元件（如 HBT、HEMT），突破傳統矽材料的物理極限。</p>
+            </div>
+            <div class="card">
+                <h3>優異的熱導率與擊穿電場</h3>
+                <p>在高功率、高頻率、高溫度的嚴苛工作環境下，仍能保持極佳的元件穩定性與壽命。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="page-section">
+        <div class="section-title">核心<span>產品</span></div>
+        <div class="section-subtitle">提供符合國際一線代工廠標準的高規格 InP 材料。</div>
+        <div class="grid-3">
+            <div class="card">
+                <h3>InP 磷化銦單晶襯底</h3>
+                <p>提供 2 吋、3 吋、4 吋及 6 吋等主流規格襯底。具備極低位錯密度（EPD）與卓越的表面平整度，滿足高效能雷射製程需求。</p>
+            </div>
+            <div class="card">
+                <h3>客製化外延片服務</h3>
+                <p>根據客戶元件設計，提供透過 MOCVD 或 MBE 生長的多層客製化外延結構（Epi-Wafer），完美對接 PD/APD/FP/DFB 雷射製程。</p>
+            </div>
+            <div class="card">
+                <h3>前沿材料技術驗證</h3>
+                <p>針對化合物半導體所需的關鍵高純度原材料，提供嚴格的結晶學、電學與光學特性的深度技術驗證服務。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="apps" class="page-section">
+        <div class="section-title">應用<span>市場</span></div>
+        <div class="section-subtitle">銦曜的材料技術廣泛應用於驅動未來世界的核心科技。</div>
+        <div class="grid-4">
+            <div class="card">
+                <h3 style="color:var(--accent-purple);">5G/6G 前瞻通訊</h3>
+                <p>用於毫米波與未來 6G 太赫茲頻段的高頻放大器、微波元件及行動基地台。</p>
+            </div>
+            <div class="card">
+                <h3 style="color:var(--accent-purple);">AI 資料中心</h3>
+                <p>AI 算力爆發時代，資料中心內部高速光通訊模組（Optical Transceivers）不可或缺的光源材料。</p>
+            </div>
+            <div class="card">
+                <h3 style="color:var(--accent-purple);">車用 LiDAR</h3>
+                <p>自駕車不可或缺的 1,550 nm 波長光達（LiDAR）安全光源晶圓，兼顧人眼安全與超長探測距離。</p>
+            </div>
+            <div class="card">
+                <h3 style="color:var(--accent-purple);">3D 消費感測</h3>
+                <p>智慧型手機與智慧穿戴裝置中的高級 3D 感測與面部識別核心光電元件。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="page-section">
+        <div class="section-title">技術整合<span>流程項目</span></div>
+        <div class="section-subtitle">化繁為簡。我們打通前沿材料物理到台灣在地產線對接的完整鏈路。</div>
+        <div class="card" style="background-color: #0b111e;">
+            <p style="margin-bottom: 20px;">針對結構複雜且技術門檻極高的 InP 襯底材料，銦曜 InYao 提供專門的<strong>台灣產線製程整合服務</strong>：</p>
+            <div class="grid-3" style="gap: 15px;">
+                <div style="border-left: 2px solid var(--accent-blue); padding-left: 15px;">
+                    <h4>1. 材料物理特性評估</h4>
+                    <p>深度對接客戶研發端，針對禁帶寬度、微觀缺陷及雜質濃度進行量體裁衣式的材料結構選型。</p>
+                </div>
+                <div style="border-left: 2px solid var(--accent-blue); padding-left: 15px;">
+                    <h4>2. 博士級二次品質技術驗收</h4>
+                    <p>材料交付前由銦曜博士團隊進行晶圓幾何參數與晶格質量的二次深度抽驗，確保與代工廠製程完美相容。</p>
+                </div>
+                <div style="border-left: 2px solid var(--accent-blue); padding-left: 15px;">
+                    <h4>3. 產線良率優化支持</h4>
+                    <p>為長期合作夥伴提供外延缺陷分析與後續封測階段的材料失效分析技術支持，全面保障量產穩定度。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="page-section">
+        <div class="section-title">新聞與<span>觀點</span></div>
+        <div class="section-subtitle">追蹤銦曜 InYao 的最新動態與化合物半導體前沿材料技術趨勢。</div>
+        <div class="grid-2">
+            <div class="card">
+                <small style="color: var(--accent-blue);">2026.06</small>
+                <h3 style="margin-top:5px;">銦曜科技正式成立，引領台灣 InP 材料技術新標準</h3>
+                <p>由多位材料科學博士組成的銦曜科技今日宣布進駐市場，未來將聚焦於優化 4 吋與 6 吋 InP 襯底的高階製程對接流程...</p>
+            </div>
+            <div class="card">
+                <small style="color: var(--accent-purple);">技術專欄</small>
+                <h3 style="margin-top:5px;">矽光子 (Silicon Photonics) 浪潮下，InP 雷射光源的關鍵角色</h3>
+                <p>隨著 AI 資料中心傳輸速度邁入 1.6T 甚至更高規格，共同封裝光學（CPO）技術逐漸成為主流，其中作為外置光源的 InP 雷射技術特性...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="page-section">
+        <div class="section-title">聯絡<span>我們</span></div>
+        <div class="section-subtitle">有任何技術諮詢或晶圓材料採購需求？歡迎隨時與我們的博士團隊聯繫。</div>
+        
+        <div class="contact-container">
+            <div class="contact-method">
+                <h3>商務與技術洽詢</h3>
+                <p style="font-size: 1.2rem; margin: 10px 0;">
+                    Email: <a href="mailto:thomasOP@igsot.com" style="color: var(--accent-blue); text-decoration: underline;">thomasOP@igsot.com</a>
+                </p>
+                <p style="color: var(--text-muted);">負責人：Thomas</p>
+                <p style="color: var(--text-muted); margin-top: 30px;">服務時間：週一至週五 09:00 - 18:00 (GMT+8)</p>
+            </div>
+            <div>
+                <form onsubmit="event.preventDefault(); alert('感謝您的來信，銦曜技術團隊將盡快與您聯絡！');">
+                    <div class="form-group">
+                        <input type="text" placeholder="您的姓名 / 公司單位" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="您的聯絡電子信箱" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="4" placeholder="請輸入您的技術需求或欲諮詢的材料規格（例如：4 吋 InP 襯底製程評估）" required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="border: none; cursor: pointer; width: 100%;">送出技術諮詢需求</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 銦曜科技股份有限公司 InYao Technology. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
